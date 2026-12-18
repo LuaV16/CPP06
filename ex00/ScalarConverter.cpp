@@ -1,11 +1,17 @@
 #include "ScalarConverter.hpp"
 
+const char* ScalarConverter::ImpossibleConversionException::what() const throw()
+{
+    return ("Type conversion is impossible");
+}
+
 void ScalarConverter::convert(std::string str)
 {
-    int negativeFlag = 0;
-
-    if (str == )
-
+    // int negativeFlag = 0;
+    int pointCounter = 0;
+    // if (str == )
+    // if (str[0] == '-')
+            // negativeFlag = 1;
     for (long unsigned int i = 0; i < str.length(); i++)
     {
         if (str.length() == 1)
@@ -19,25 +25,41 @@ void ScalarConverter::convert(std::string str)
                 }
             }
         }
-        if ((str[i] == '+' || str[i] == '-') && i != 0)
+        if (str[i] == 46)
+            pointCounter++;
+        if ((str[i] == '+' || str[i] == '-') && i == 0)
+            continue ;
+        if (i == (str.length() - 1) && ((str[i] >= 32 && str[i] <= 47) || (str[i] >= 58 && str[i] <= 126)))
         {
-            std::cout << "Error. Type conversion is impossible." << std::endl;
-            return ;
-        }
-        else if (str[i] == '-')
-            negativeFlag = 1;
-        if (str[i] >= 32 && str[i] <= 126)
-        {
-            if (str[i] != 102 || str[i + 1])
+            if (str[i] != 102)
+                throw ImpossibleConversionException();
+            else
             {
-                std::cout << "Error. Type conversion is impossible." << std::endl;
+                if (pointCounter == 1)
+                {
+                    std::cout << "Float" << std::endl;
+                    return ;
+                }
+                else
+                    throw ImpossibleConversionException();
+            }
+        }
+        if (i == (str.length() - 1))
+        {
+            if (pointCounter == 1)
+            {
+                std::cout << "Double" << std::endl;
+                return ;
+            }
+            else if (pointCounter == 0)
+            {
+                std::cout << "Int" << std::endl;
                 return ;
             }
             else
-            {
-                // Check float
-                
-            }
+                throw ImpossibleConversionException();
         }
+        if (((str[i] >= 32 && str[i] <= 47) || (str[i] >= 58 && str[i] <= 126)) && str[i] != 46)
+            throw ImpossibleConversionException();
     }
 }
